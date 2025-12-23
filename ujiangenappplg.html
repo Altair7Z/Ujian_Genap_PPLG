@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>Ujian genap pplg</title>
+	</head>
+	<body>
+		<script>
+		// #Noted buat yang susah di kosongin dulu 
+		//input ke satu
+//1.	
+		let jtr = parseInt(prompt("Masukkan Jumlah transaksi"))
+		//jumlah tr
+		
+		//array buat data tr 
+		
+		// array
+		let dtransaksi = [] //array ?
+		let total_pendapatan = 0 //harga sebelum diskon		
+		let ttotaldiskon = 0
+		
+
+		//Input Jenis Baju / harga satuannya, dan data buat transaksi nya
+//2.		
+		for(let tr = 1; tr <= jtr; tr++){
+			console.log(`===Transaksi ${tr}===`)
+			
+		//input kedua
+		let JenisBaju = prompt("Masukkan jenis Baju (kaos/kemeja/jaket/hoodie)")
+		let Jumlah = parseInt(prompt("Masukkan jumlah baju"))
+		let sesi = prompt("Masukkan sesi")
+		// cadangan, let harga = prompt("Masukkan Harga Barang")
+		
+		let hs = 0
+		//hs = harga
+		
+		
+		//looping jumlah baju
+		//looping katanya buat transaksi tapi gatau gimana? <= udah di fix
+		
+	
+		//buat kondisi if masih belum di proses <= udah di fix
+		//harga baju pake if?
+		if(JenisBaju === "kaos"){
+			hs = 30000
+		}else if (JenisBaju === "kemeja"){
+			hs = 50000
+		}else if (JenisBaju === "jaket"){
+			hs = 75000
+		}else if (JenisBaju === "hoodie"){
+			hs = 100000
+		}else{console.log("Error, masukkan baju yang benar")}
+		//YESSS, pake if bisa
+		
+		
+		
+//3.
+		let diskon = 0
+		//sesi pagi
+		if(sesi === "pagi" && Jumlah <= 10){
+			diskon = 0
+			console.log("Tidak Mendapat Diskon")
+		}
+		else if (Jumlah > 10 && Jumlah <= 20){
+			diskon = 0.05
+			hargapagi = Jumlah - 10 * diskon
+			console.log("Mendapatkan Diskon 5%")
+		}			
+		//kondisi kedua
+		else if(sesi === "pagi" && Jumlah >= 20){
+			diskon = 0.07
+			Jumlah - 10 * diskon 
+			console.log("Mendapatkan Diskon 7%")
+		}
+		else if (sesi === "pagi" && Jumlah >= 20){
+			diskon = 0.15
+			Jumlah - 10 * diskon
+			console.log("Mendapatkan Diskon 15%")
+		}
+		else if(sesi === "pagi"){
+			diskon = 0.25
+			console.log("Mendapatkan Diskon 25%")
+		}
+//----			//proses sesi pagi
+		//let totalpagi = hs * Jumlah
+		//let besardp = totalpagi * diskon 
+			
+		
+    	//sesi siang
+		else if(sesi === "siang"){
+			diskon = 0
+			console.log("Tidak Mendapatkan diskon")
+		} 
+//----			//proses siang 
+		//let totalsiang = hs * Jumlah
+		
+		
+		
+		//sesi malam
+		else if (sesi === "malam" && Jumlah <= 10){
+			diskon = 0.05
+			console.log("Mendapat Diskon 5%")
+		}
+		else if(sesi === "malam" && Jumlah > 10 && Jumlah <= 20){
+			diskon = 0.15
+			Jumlah - 10 * diskon
+			console.log("Mendapat Diskon 10%")
+		} 
+		else if(sesi === "malam" && Jumlah >= 20){
+			diskon = 0.25
+			console.log("Mendapat Diskon 25%")
+		}
+		
+		else if(sesi === "malam"){
+			diskon = 0.35
+			console.log("Mendapat Diskon 35%")
+		}
+//----			//proses malam
+		//let totalmalam = hs * Jumlah
+		//let besardm = totalmalam * diskon
+		
+		//4. 
+		//proses
+		//buat proses masih error
+		//let besardiskon = hargasatuan - jumlah 
+		//let besartotaldiskon = besardm + besardp
+		//total hrganya harus ada biar bisa jalan
+		//let totalharga = //transasksi nya darimana?
+		//let totalpembayaran = totalharga - diskon
+		
+		//ini udah fix
+		let total_transaksi = hs * Jumlah
+		let totaldiskon = Math.floor (total_transaksi * diskon)
+		let totalpakhir = total_transaksi - totaldiskon
+		
+		//array 
+		dtransaksi.push({
+		total_transaksi,
+		totaldiskon,
+		totalpakhir
+		}) //array nya ga kepake??  
+		//array pajangan kayanya
+		
+		total_pendapatan += totalpakhir
+		ttotaldiskon += totaldiskon
+		
+		//output1 
+		console.log(`Jenis Baju : ${JenisBaju}`)
+		console.log(`Harga Satuan : Rp ${hs}`) 
+		console.log(`Sesi Pembelian (Pagi / Siang / Malam) : ${sesi}`)
+		console.log(`Jenis Baju : ${JenisBaju}`)
+		console.log(`Sesi : ${sesi}`)
+		console.log(`Total Harga : Rp ${total_transaksi}`) //total harga?
+		console.log(`Diskon : Rp ${totaldiskon}`)
+		console.log(`Total Bayar : Rp ${totalpakhir}`) //total bayar?
+		}
+		
+
+		
+		//rekap nya
+		let avgpendapatan = total_pendapatan/ jtr
+		
+		
+		//output 2
+		
+		console.log("=== Rekap Akhir Penjualan ===")
+		console.log(`Total Transaksi : ${jtr}`)
+		console.log(`Total Diskon : Rp ${ttotaldiskon}`)
+		console.log(`Total Pendapatan : Rp ${total_pendapatan}`)
+		console.log(`Rata rata Pendapatan : Rp ${avgpendapatan}`)
+		
+		//#tambahan
+		//hs masih manual <= beres
+		//total harga, diskon belum bisa <= beres
+		</script>
+	</body>
+</html>
